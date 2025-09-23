@@ -11,17 +11,10 @@ int main()
         long long int leftValue, rightValue;
         cin >> leftValue >> rightValue;
 
-        long long int sumOfLeft = (leftValue * (leftValue + 1)) / 2;
-        long long int sumOfRight = rightValue * (rightValue + 1) / 2;
+        long long int sumOfLeft = (min(leftValue, rightValue) * (min(leftValue, rightValue) - 1)) / 2;
+        long long int sumOfRight = max(rightValue, leftValue) * (max(rightValue, leftValue) + 1) / 2;
 
-        if (sumOfLeft > sumOfRight)
-        {
-            cout << sumOfLeft - sumOfRight - leftValue << endl;
-        }
-        else
-        {
-            cout << sumOfRight - sumOfLeft + leftValue << endl;
-        }
+        cout << sumOfRight - sumOfLeft << endl;
     }
 
     return 0;
